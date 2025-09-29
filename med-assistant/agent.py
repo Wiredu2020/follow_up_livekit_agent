@@ -28,6 +28,7 @@ load_dotenv()
 
 instructions1 = os.getenv("INSTRUCTIONS")
 greetings = os.getenv("GREETINGS")
+last_instruction = os.getenv("LAST_INSTRUCTION")
 
 class Assistant(Agent):
     def __init__ (self) -> None:
@@ -61,7 +62,8 @@ async def entrypoint(ctx: JobContext):
 
     # 3. Generate welcome message
     await session.generate_reply(
-        instructions="Greet the user with! 'Welcome to Medirev, I am your assistant chatbot' and enquire about how their prescription is going."
+        instructions= last_instruction,
+        max_tokens= 500,
     )
     # await session.speak(
     # "Welcome to Medirev, I am your assistant chatbot. How is your prescription going?"
