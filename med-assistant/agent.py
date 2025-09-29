@@ -65,10 +65,7 @@ async def entrypoint(ctx: JobContext):
         instructions= last_instruction,
         max_tokens= 500,
     )
-    # await session.speak(
-    # "Welcome to Medirev, I am your assistant chatbot. How is your prescription going?"
-    #     )
-
+   
 
 if __name__ == "__main__":
     cli.run_app(WorkerOptions(entrypoint_fnc=entrypoint))
